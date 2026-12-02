@@ -40,7 +40,7 @@ report() {
         else if (pace >= 1) { color = "#f1c21b"; name = "yellow" }
         else { color = "#25be6a"; name = "green" }
         if (!details) {
-            printf "<fc=%s>󰚩  $%.2f/$%.0f</fc>\n", color, used, limit
+            printf "<fc=%s>󰚩  $%.2f/$%.0f (%.2f×)</fc>\n", color, used, limit, pace
             exit
         }
         print "󰚩  Claude Code usage"
