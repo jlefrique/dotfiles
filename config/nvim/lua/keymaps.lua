@@ -87,3 +87,15 @@ end, { desc = 'Send a review comment to Claude' })
 
 -- Zen mode
 vim.keymap.set('n', '<leader>z', '<cmd>ZenMode<cr>', { desc = 'Toggle reading view' })
+
+-- Format the buffer, or the given line range (e.g. :'<,'>Format).
+vim.api.nvim_create_user_command('Format', function(opts)
+    local range
+    if opts.range > 0 then
+        range = { start = { opts.line1, 0 }, ['end'] = { opts.line2, math.huge } }
+    end
+    vim.lsp.buf.format({ range = range })
+end, { range = true })
+
+-- Shorten vim.pack.update().
+vim.api.nvim_create_user_command('PU', function() vim.pack.update() end, {})
