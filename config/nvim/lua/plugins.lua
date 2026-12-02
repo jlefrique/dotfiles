@@ -1,4 +1,15 @@
--- Use :lua vim.pack.update() to update the plugins
+-- Use :PU (vim.pack.update()) to update the plugins
+
+-- Update the parsers when nvim-treesitter changes. This must be defined before vim.pack.add.
+vim.api.nvim_create_autocmd('PackChanged', {
+    callback = function(event)
+        if event.data.spec.name == 'nvim-treesitter' and event.data.kind == 'update' then
+            if not event.data.active then vim.cmd.packadd('nvim-treesitter') end
+            vim.cmd('TSUpdate')
+        end
+    end,
+})
+
 vim.pack.add({
     -- Colorcheme and UI
     { src = "https://github.com/neozenith/estilo-xoria256" },
